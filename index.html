@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مبكسل | الهوية البصرية — محمد إبراهيم</title>
+    <meta name="description" content="عرض الهوية البصرية الرسمية لعلامة مبكسل (MP) — محمد إبراهيم. ابدع بلا حدود." />
+    <link rel="icon" type="image/png" href="./assets/dino-white.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Background Layers -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="cursor-aura" id="cursorAura"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+      <div class="preloader-ring"></div>
+      <img src="./assets/mebixel-white.png" alt="مبكسل" class="preloader-logo" />
+      <div class="preloader-sub-row">
+        <img src="./assets/mp-white.png" alt="MP" class="preloader-mp" />
+        <img src="./assets/dino-white.png" alt="Pixel Dino" class="preloader-dino" />
+      </div>
+      <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+      <div class="preloader-count" id="preloaderCount">0%</div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+      <div class="nav-inner">
+        <a href="#top" class="nav-brand">
+          <div class="nav-mp-box">
+            <img src="./assets/mp-white.png" alt="MP" />
+          </div>
+          <img src="./assets/mebixel-white.png" alt="مبكسل" class="nav-wordmark" />
+        </a>
+
+        <nav class="nav-links">
+          <a href="#top">الواجهة</a>
+          <a href="#story">قصة الرسم</a>
+          <a href="#showcase">استعراض الشعارات</a>
+          <a href="#abda">ابدع بلا حدود</a>
+          <a href="#spec">الألوان والخط</a>
+        </nav>
+
+        <div class="nav-socials">
+          <a
+            href="https://www.youtube.com/@MOHAMEDIBRAHIM102-Ds"
+            target="_blank"
+            rel="noreferrer"
+            class="icon-btn yt"
+            title="قناة يوتيوب"
+            aria-label="قناة يوتيوب"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61590457262872"
+            target="_blank"
+            rel="noreferrer"
+            class="icon-btn fb"
+            title="حساب فيسبوك"
+            aria-label="حساب فيسبوك"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Social Dock -->
+    <div class="social-dock">
+      <a
+        href="https://www.youtube.com/@MOHAMEDIBRAHIM102-Ds"
+        target="_blank"
+        rel="noreferrer"
+        class="dock-btn yt"
+        aria-label="يوتيوب"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        <span>يوتيوب</span>
+      </a>
+      <a
+        href="https://www.facebook.com/profile.php?id=61590457262872"
+        target="_blank"
+        rel="noreferrer"
+        class="dock-btn fb"
+        aria-label="فيسبوك"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+        </svg>
+        <span>فيسبوك</span>
+      </a>
+    </div>
+
+    <main id="top">
+      <!-- === HERO SECTION === -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            الهوية البصرية الرسمية · محمد إبراهيم
+          </div>
+
+          <div class="hero-wordmark-wrap">
+            <img src="./assets/mebixel-white.png" alt="مبكسل" class="hero-wordmark" />
+          </div>
+
+          <h1 class="hero-title">
+            تصميم جريء يجمع بين <span class="accent">روح البكسل</span> والفخامة الداكنة
+          </h1>
+
+          <p class="hero-desc">
+            عرض متكامل لهوية <strong>مبكسل (MP)</strong> البصرية — الشعار العربي، المونوجرام، أيقونة الديناصور، الألوان، والخطوط، بحركة بصرية متفاعلة تعكس شغف التصميم والإبداع.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://www.youtube.com/@MOHAMEDIBRAHIM102-Ds"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-yt"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              قناة يوتيوب
+            </a>
+
+            <a
+              href="https://www.facebook.com/profile.php?id=61590457262872"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-fb"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+              حساب فيسبوك
+            </a>
+
+            <a href="#story" class="btn btn-ghost">قصة الرسم والبحث ↓</a>
+          </div>
+        </div>
+
+        <!-- Animated Portrait Stage -->
+        <div class="hero-stage">
+          <div class="orbit-ring orbit-ring-1"><span class="orbit-dot"></span></div>
+          <div class="orbit-ring orbit-ring-2"><span class="orbit-dot-white"></span></div>
+          <div class="portrait-halo"></div>
+
+          <div class="portrait-tilt-wrap" id="portraitTilt">
+            <div class="portrait-card">
+              <img src="./assets/portrait.jpg" alt="محمد إبراهيم — مبكسل" class="portrait-img" />
+              <div class="portrait-glare" id="portraitGlare"></div>
+              <div class="portrait-sweep"></div>
+              <div class="portrait-hud"></div>
+              <div class="portrait-tag">
+                <span class="pulse-dot"></span>
+                محمد إبراهيم
+              </div>
+            </div>
+
+            <!-- Floating Brand Stickers -->
+            <div class="float-badge float-badge-mp">
+              <img src="./assets/mp-white.png" alt="MP" />
+            </div>
+
+            <div class="float-badge float-badge-word">
+              <img src="./assets/mebixel-white.png" alt="مبكسل" />
+            </div>
+
+            <div class="float-badge float-badge-dino">
+              <img src="./assets/dino-white.png" alt="Pixel Dino" />
+              <span>مبكسل</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === KINETIC MARQUEE === -->
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <div class="marquee-item"><img src="./assets/mebixel-white.png" alt="" class="marquee-logo" /></div>
+          <div class="marquee-item abda">ابدع بلا حدود</div>
+          <div class="marquee-item"><img src="./assets/mp-white.png" alt="" class="marquee-logo" /></div>
+          <div class="marquee-item">محمد إبراهيم</div>
+          <div class="marquee-item"><img src="./assets/dino-white.png" alt="" class="marquee-dino" /></div>
+          <div class="marquee-item"><img src="./assets/mebixel-white.png" alt="" class="marquee-logo" /></div>
+          <div class="marquee-item abda">ابدع بلا حدود</div>
+          <div class="marquee-item"><img src="./assets/mp-white.png" alt="" class="marquee-logo" /></div>
+          <div class="marquee-item">محمد إبراهيم</div>
+          <div class="marquee-item"><img src="./assets/dino-white.png" alt="" class="marquee-dino" /></div>
+        </div>
+      </div>
+
+      <!-- === DESIGN STORY & PROCESS (+1 WEEK RESEARCH & EXECUTION) === -->
+      <section class="section" id="story">
+        <div class="section-head reveal">
+          <span class="section-kicker">01 · THE STORY &amp; PROCESS</span>
+          <h2 class="section-title">قصة الرسم… أكثر من أسبوع من البحث والتنفيذ</h2>
+          <p class="section-sub">
+            كل خط وبكسل في هوية <strong>مبكسل (MP)</strong> لم يأتِ صدفة — استغرق العمل أكثر من <strong>7 أيام متواصلة</strong> بين البحث البصري، التجارب اليدوية، ضبط النسب الهندسية، والاختبار على خلفيات داكنة وفاتحة.
+          </p>
+        </div>
+
+        <!-- Developer / Studio Metrics Bar -->
+        <div class="metrics-bar reveal">
+          <div class="metric-item">
+            <span class="metric-num">+7</span>
+            <span class="metric-label">أيام بحث وتنفيذ</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num">03</span>
+            <span class="metric-label">عناصر مترابطة (مبكسل · MP · Dino)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num">∞</span>
+            <span class="metric-label">مرونة على جميع الخلفيات</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num">1:1</span>
+            <span class="metric-label">توازن هندسي للبكسل والخط العربي</span>
+          </div>
+        </div>
+
+        <!-- Interactive Process Timeline -->
+        <div class="process-timeline reveal">
+          <div class="process-step active" data-step="0">
+            <div class="step-badge">اليوم 01 — 02</div>
+            <h3>البحث وتحديد الشخصية</h3>
+            <p>تحليل سوق التصميم وصناعة المحتوى الرقمي، وبناء فكرة تجمع بين <strong>الهوية العربية الأصيلة</strong> ولمسة الألعاب الرقمية الكلاسيكية (البكسل).</p>
+          </div>
+          <div class="process-step" data-step="1">
+            <div class="step-badge">اليوم 03 — 04</div>
+            <h3>دمج الديناصور داخل الكلمة</h3>
+            <p>أصعب مرحلة: كيف يصبح الديناصور البكسل جزءاً طبيعياً من حروف <strong>«مبكسل»</strong> بدون ما يكسر قراءة الكلمة أو يبدو كأنه مُلصَق عليها.</p>
+          </div>
+          <div class="process-step" data-step="2">
+            <div class="step-badge">اليوم 05 — 06</div>
+            <h3>هندسة المونوجرام MP</h3>
+            <p>تحويل الحرفين <strong>M</strong> و<strong>P</strong> إلى زوايا هندسية حادة متناغمة تحتضن الديناصور، بحيث يصلح للتوقيع والعلامات المائية والأيقونات الصغيرة.</p>
+          </div>
+          <div class="process-step" data-step="3">
+            <div class="step-badge">اليوم 07+</div>
+            <h3>الاختبار البصري والتطوير</h3>
+            <p>اختبار وضوح الشعار على الأسود العميق، الأحمر القرمزي، والأبيض النقي، ثم تجهيز النسخ الشفافة وتحويل الهوية لتجربة ويب تفاعلية.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- === CINEMATIC INTERACTIVE LOGO & MONOGRAM SHOWCASE === -->
+      <section class="section" id="showcase">
+        <div class="section-head reveal">
+          <span class="section-kicker">02 · INTERACTIVE SHOWCASE</span>
+          <h2 class="section-title">استعراض اللوجو العربي والمونوجرام</h2>
+          <p class="section-sub">
+            بدّل بين الشعار العربي، المونوجرام، والأيقونة — وفعّل <strong>شبكة البناء الهندسي</strong> أو <strong>تغيير الخلفية</strong> لرؤية دقة التصميم من الداخل.
+          </p>
+        </div>
+
+        <div class="showcase-shell reveal">
+          <!-- Controls Toolbar -->
+          <div class="showcase-toolbar">
+            <div class="showcase-tabs">
+              <button class="sc-tab active" data-asset="mebixel">اللوجو العربي · مبكسل</button>
+              <button class="sc-tab" data-asset="mp">المونوجرام · MP</button>
+              <button class="sc-tab" data-asset="dino">الأيقونة · Pixel Dino</button>
+            </div>
+
+            <div class="showcase-toggles">
+              <button class="sc-toggle active" id="toggleGridBtn">شبكة البناء ✓</button>
+              <button class="sc-toggle active" id="toggleAnimBtn">حركة العرض ✓</button>
+              <div class="stage-dots inline-dots">
+                <button class="theme-dot d-dark active" data-sc-theme="dark" title="داكن"></button>
+                <button class="theme-dot d-crimson" data-sc-theme="crimson" title="قرمزي"></button>
+                <button class="theme-dot d-light" data-sc-theme="light" title="فاتح"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Big Spotlight Stage -->
+          <div class="showcase-stage show-grid" id="showcaseStage" data-theme="dark">
+            <div class="blueprint-grid"></div>
+            <div class="blueprint-guides">
+              <span class="guide-h"></span>
+              <span class="guide-v"></span>
+              <span class="guide-circle"></span>
+            </div>
+            <img
+              id="showcaseImg"
+              src="./assets/mebixel-white.png"
+              alt="مبكسل"
+              class="showcase-img is-animated"
+            />
+            <div class="showcase-caption" id="showcaseCaption">
+              <span class="cap-tag">ARABIC WORDMARK</span>
+              <strong>مبكسل — دمج البكسل مع الخط العربي</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === LOGOS GRID (ALL 3 TOGETHER) === -->
+      <section class="section" id="logos">
+        <div class="section-head reveal">
+          <span class="section-kicker">03 · LOGO SYSTEM</span>
+          <h2 class="section-title">عناصر الهوية مجتمعة</h2>
+          <p class="section-sub">
+            اضغط على دوائر الألوان أعلى كل بطاقة لتجربة الشعار على خلفية داكنة أو قرمزية أو فاتحة. واضغط على الديناصور لتشوفه ينط!
+          </p>
+        </div>
+
+        <div class="logos-grid">
+          <!-- Primary Wordmark -->
+          <div class="logo-card reveal">
+            <div class="logo-stage" data-theme="dark">
+              <div class="stage-dots">
+                <button class="theme-dot d-dark active" data-theme="dark" title="داكن"></button>
+                <button class="theme-dot d-crimson" data-theme="crimson" title="قرمزي"></button>
+                <button class="theme-dot d-light" data-theme="light" title="فاتح"></button>
+              </div>
+              <img src="./assets/mebixel-white.png" data-logo="mebixel" alt="شعار مبكسل" />
+            </div>
+            <div class="logo-meta">
+              <h3>الشعار الرئيسي — مبكسل</h3>
+              <p>تايبوجرافي عربي متوازن يندمج فيه الديناصور البكسل كجزء أصيل من بنية الكلمة.</p>
+            </div>
+          </div>
+
+          <!-- MP Monogram -->
+          <div class="logo-card reveal">
+            <div class="logo-stage" data-theme="crimson">
+              <div class="stage-dots">
+                <button class="theme-dot d-dark" data-theme="dark" title="داكن"></button>
+                <button class="theme-dot d-crimson active" data-theme="crimson" title="قرمزي"></button>
+                <button class="theme-dot d-light" data-theme="light" title="فاتح"></button>
+              </div>
+              <img src="./assets/mp-white.png" data-logo="mp" alt="مونوجرام MP" />
+            </div>
+            <div class="logo-meta">
+              <h3>المونوجرام — MP</h3>
+              <p>اختصار هندسي حاد ومميز مناسب للعلامات المائية، صور الحسابات، والتوقيع على الأعمال.</p>
+            </div>
+          </div>
+
+          <!-- Pixel Dino Icon -->
+          <div class="logo-card reveal">
+            <div class="logo-stage" data-theme="dark">
+              <div class="stage-dots">
+                <button class="theme-dot d-dark active" data-theme="dark" title="داكن"></button>
+                <button class="theme-dot d-crimson" data-theme="crimson" title="قرمزي"></button>
+                <button class="theme-dot d-light" data-theme="light" title="فاتح"></button>
+              </div>
+              <img src="./assets/dino-white.png" data-logo="dino" alt="أيقونة الديناصور" class="dino-pixel" />
+            </div>
+            <div class="logo-meta">
+              <h3>الرمز المميز — Pixel T-Rex</h3>
+              <p>الأيقونة الأيقونية لعلامة مبكسل — اضغط عليها لتجربة الحركة المرحة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === "ابدع بلا حدود" CUSTOM FONT SECTION === -->
+      <section class="section" id="abda">
+        <div class="abda-section reveal">
+          <div class="abda-ghost" id="abdaGhost">ابدع بلا حدود</div>
+          <div class="abda-content">
+            <span class="abda-label">04 · THE IDENTITY FONT</span>
+            <h2 class="abda-display">ابدع بلا حدود</h2>
+            <p class="abda-sub">
+              فقرة الشعار الإبداعي منفّذة بالخط العربي المرفق خصيصاً (<span dir="ltr">4_A4.ttf</span>) لإبراز الهوية بطابع فني وحر وسط تصميم داكن عصري.
+            </p>
+            <div class="abda-brands-row">
+              <img src="./assets/mebixel-white.png" alt="مبكسل" />
+              <span class="abda-sep"></span>
+              <img src="./assets/mp-white.png" alt="MP" />
+              <span class="abda-sep"></span>
+              <img src="./assets/dino-white.png" alt="Dino" style="image-rendering: pixelated;" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === COLORS & TYPOGRAPHY (ONLY UPLOADED FONT) === -->
+      <section class="section" id="spec">
+        <div class="section-head reveal">
+          <span class="section-kicker">05 · COLOR &amp; TYPOGRAPHY</span>
+          <h2 class="section-title">الألوان والخط الرسمي للهوية</h2>
+          <p class="section-sub">اضغط على أي لون لنسخ كود HEX — والخط المعتمد رسمياً في الهوية هو الخط المرفق فقط (<span dir="ltr">4_A4.ttf</span>).</p>
+        </div>
+
+        <div class="spec-grid">
+          <div class="palette-grid reveal">
+            <div class="swatch" data-hex="#050507">
+              <div class="swatch-color" style="background: #050507;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Obsidian</span>
+                <span class="swatch-hex">#050507</span>
+              </div>
+            </div>
+            <div class="swatch" data-hex="#6B0612">
+              <div class="swatch-color" style="background: #6b0612;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Deep Blood</span>
+                <span class="swatch-hex">#6B0612</span>
+              </div>
+            </div>
+            <div class="swatch" data-hex="#D91E36">
+              <div class="swatch-color" style="background: #d91e36;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Crimson</span>
+                <span class="swatch-hex">#D91E36</span>
+              </div>
+            </div>
+            <div class="swatch" data-hex="#9CA3AF">
+              <div class="swatch-color" style="background: #9ca3af;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Silver</span>
+                <span class="swatch-hex">#9CA3AF</span>
+              </div>
+            </div>
+            <div class="swatch" data-hex="#FFFFFF">
+              <div class="swatch-color" style="background: #ffffff;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Pure White</span>
+                <span class="swatch-hex">#FFFFFF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-card reveal">
+            <div class="type-only-head">
+              <span class="type-badge">الخط المعتمد في الهوية فقط</span>
+              <span class="type-meta" dir="ltr">4_A4.ttf</span>
+            </div>
+            <div class="type-hero-sample">ابدع بلا حدود</div>
+            <div class="type-hero-mini">مبكسل · تصميم وروح رقمية</div>
+            <div class="type-only-foot">
+              <span>وزن فني حر مخصص لعبارات الهوية البصرية</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === CONNECT / SOCIALS CTA === -->
+      <section class="section">
+        <div class="connect-card reveal">
+          <img src="./assets/mp-white.png" alt="MP" class="connect-logo" />
+          <h2 class="connect-title">تابعني على حساباتي الرسمية</h2>
+          <p class="connect-sub">كن على تواصل وشاهد أحدث الأعمال والتصميمات أولاً بأول عبر يوتيوب وفيسبوك.</p>
+          <div class="connect-actions">
+            <a
+              href="https://www.youtube.com/@MOHAMEDIBRAHIM102-Ds"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-yt"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              اشترك على يوتيوب
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61590457262872"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-fb"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+              تابعني على فيسبوك
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 مبكسل (MP) — محمد إبراهيم · ابدع بلا حدود
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
